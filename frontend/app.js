@@ -326,10 +326,10 @@ function drawPareto(sweep, activeSummary) {
   const sx = (x) => pad.l + (x / maxX) * pw;
   const sy = (y) => pad.t + ph - ((y - minY) / (maxY - minY)) * ph;
 
-  ctx.strokeStyle = "#1e293b";
+  ctx.strokeStyle = "#eaeef2";
   ctx.lineWidth = 1;
-  ctx.font = "11px Inter, sans-serif";
-  ctx.fillStyle = "#94a3b8";
+  ctx.font = "11px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+  ctx.fillStyle = "#57606a";
 
   for (let y = 20; y <= 80; y += 20) {
     const py = sy(y);
@@ -342,11 +342,12 @@ function drawPareto(sweep, activeSummary) {
     ctx.fillText(`${x}%`, px - 8, H - 16);
   }
 
+  ctx.fillStyle = "#1f2328";
   ctx.fillText("False Hit Rate Among Hits (%)", W / 2 - 75, H - 3);
 
   const plotLine = (rows, color) => {
     ctx.strokeStyle = color;
-    ctx.lineWidth = 2.4;
+    ctx.lineWidth = 2.2;
     ctx.beginPath();
     rows.forEach((r, idx) => {
       const px = sx(r.false_hit_rate_over_hits_pct), py = sy(r.cost_savings_pct);
@@ -356,26 +357,26 @@ function drawPareto(sweep, activeSummary) {
     ctx.fillStyle = color;
     rows.forEach((r) => {
       ctx.beginPath();
-      ctx.arc(sx(r.false_hit_rate_over_hits_pct), sy(r.cost_savings_pct), 3.6, 0, Math.PI * 2);
+      ctx.arc(sx(r.false_hit_rate_over_hits_pct), sy(r.cost_savings_pct), 3.4, 0, Math.PI * 2);
       ctx.fill();
     });
   };
 
-  plotLine(cacheOnly, "#3b82f6");
-  plotLine(cachePlus, "#10b981");
+  plotLine(cacheOnly, "#0969da");
+  plotLine(cachePlus, "#1a7f37");
 
   const ax = sx(activeSummary.false_hit_rate_over_hits_pct);
   const ay = sy(activeSummary.cost_savings_pct);
-  ctx.fillStyle = "#f59e0b";
-  ctx.beginPath(); ctx.arc(ax, ay, 7, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#cf222e";
+  ctx.beginPath(); ctx.arc(ax, ay, 6.5, 0, Math.PI * 2); ctx.fill();
   ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2; ctx.stroke();
-  ctx.fillStyle = "#f8fafc";
-  ctx.fillText(`Live (τ=${activeSummary.threshold.toFixed(2)})`, Math.min(ax + 10, W - 115), Math.max(ay - 10, 18));
+  ctx.fillStyle = "#1f2328";
+  ctx.fillText(`Current (τ=${activeSummary.threshold.toFixed(2)})`, Math.min(ax + 10, W - 125), Math.max(ay - 10, 18));
 
-  ctx.fillStyle = "#10b981"; ctx.fillRect(W - 210, 16, 10, 10);
-  ctx.fillStyle = "#cbd5e1"; ctx.fillText("Cache + Router", W - 194, 25);
-  ctx.fillStyle = "#3b82f6"; ctx.fillRect(W - 210, 34, 10, 10);
-  ctx.fillStyle = "#cbd5e1"; ctx.fillText("Cache Only", W - 194, 43);
+  ctx.fillStyle = "#1a7f37"; ctx.fillRect(W - 195, 16, 10, 10);
+  ctx.fillStyle = "#1f2328"; ctx.fillText("Cache + Router", W - 180, 25);
+  ctx.fillStyle = "#0969da"; ctx.fillRect(W - 195, 34, 10, 10);
+  ctx.fillStyle = "#1f2328"; ctx.fillText("Cache Only", W - 180, 43);
 }
 
 function renderRoutingMix(mix) {
@@ -386,7 +387,7 @@ function renderRoutingMix(mix) {
     const row = document.createElement("div");
     row.className = "tier-row";
     row.innerHTML = `
-      <span style="text-transform:capitalize;color:#cbd5e1;font-weight:600">${tier}</span>
+      <span style="text-transform:capitalize;color:#1f2328;font-weight:600">${tier}</span>
       <div class="tier-bar" title="Cache ${m.cache_hit}% | Micro ${m.micro}% | Escalated ${m.micro_to_frontier}% | Frontier ${m.frontier}%">
         <div class="seg-cache" style="width:${m.cache_hit}%"></div>
         <div class="seg-micro" style="width:${m.micro}%"></div>
@@ -414,24 +415,29 @@ function drawLatencyBars(baseline, active) {
   const ph = H - pad.t - pad.b;
   const groupW = (W - pad.l - pad.r) / 3;
 
-  ctx.font = "11px Inter, sans-serif";
+  ctx.font = "11px -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif";
+  ctx.fillStyle = "#8b949e"; ctx.fillRect(pad.l, 6, 9, 9);
+  ctx.fillStyle = "#57606a"; ctx.fillText("Baseline", pad.l + 13, 14);
+  ctx.fillStyle = "#1a7f37"; ctx.fillRect(pad.l + 75, 6, 9, 9);
+  ctx.fillStyle = "#57606a"; ctx.fillText("Cache + Router", pad.l + 88, 14);
+
   metrics.forEach(([label, bVal, aVal], i) => {
     const gx = pad.l + i * groupW + 24;
     const bw = 38;
     const bh = (bVal / maxV) * ph;
     const ah = (aVal / maxV) * ph;
 
-    ctx.fillStyle = "#ef4444";
+    ctx.fillStyle = "#8b949e";
     ctx.fillRect(gx, pad.t + ph - bh, bw, bh);
-    ctx.fillStyle = "#fca5a5";
+    ctx.fillStyle = "#1f2328";
     ctx.fillText(`${Math.round(bVal)}`, gx + 4, pad.t + ph - bh - 5);
 
-    ctx.fillStyle = "#10b981";
+    ctx.fillStyle = "#1a7f37";
     ctx.fillRect(gx + bw + 8, pad.t + ph - ah, bw, ah);
-    ctx.fillStyle = "#6ee7b7";
+    ctx.fillStyle = "#1a7f37";
     ctx.fillText(`${Math.round(aVal)}`, gx + bw + 12, pad.t + ph - ah - 5);
 
-    ctx.fillStyle = "#cbd5e1";
+    ctx.fillStyle = "#57606a";
     ctx.fillText(`${label} (ms)`, gx + 18, H - 8);
   });
 }
@@ -479,7 +485,7 @@ async function evaluatePrompt() {
 
   const box = el("prompt-result");
   box.classList.remove("hidden");
-  const routeColor = d.route === "cache_hit" ? "#10b981" : d.route === "micro" ? "#3b82f6" : "#ef4444";
+  const routeColor = d.route === "cache_hit" ? "#1a7f37" : d.route === "micro" ? "#0969da" : "#cf222e";
   box.innerHTML = `
     <div class="result-badges">
       <span class="r-pill">Route: <strong style="color:${routeColor}">${d.route}</strong></span>

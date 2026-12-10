@@ -7,99 +7,117 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <div class="page">
-    <header class="topbar">
-      <div>
-        <span class="badge">Pure NumPy · Pandas · FastAPI</span>
+  <main class="container">
+    <header class="page-header">
+      <div class="title-block">
         <h1>LLM Semantic Cache &amp; Model Routing Cost Simulator</h1>
-        <p class="subtitle">Real-time simulation across 5,000 natural-language queries (3,200-dim TF-IDF vectors &amp; Shannon entropy routing)</p>
+        <p class="subtitle">
+          B.Tech CSE Project · Pure NumPy TF-IDF cosine similarity &amp; Shannon entropy complexity routing across 5,000 queries
+        </p>
       </div>
-      <div class="presets">
-        <button class="preset-btn" data-tau="0.78" data-cutoff="0.40" data-esc="0.08">Aggressive FinOps (τ=0.78)</button>
-        <button class="preset-btn active" data-tau="0.90" data-cutoff="0.45" data-esc="0.08">Balanced Sweet Spot (τ=0.90)</button>
-        <button class="preset-btn" data-tau="0.96" data-cutoff="0.45" data-esc="0.05">Ultra-Safe (τ=0.96)</button>
+      <div class="header-actions">
+        <a class="link-btn" href="https://github.com/Rehann2412/llm-semantic-cache-routing-simulator" target="_blank" rel="noopener">Source (GitHub)</a>
       </div>
     </header>
 
-    <section class="kpis">
-      <div class="kpi-card accent">
-        <span class="kpi-label">Cost Savings vs. Baseline</span>
-        <strong class="kpi-value" id="kpi-savings">--%</strong>
-        <span class="kpi-sub" id="kpi-cost">$-- vs $--</span>
-      </div>
-      <div class="kpi-card">
-        <span class="kpi-label">Semantic Cache Hit Rate</span>
-        <strong class="kpi-value" id="kpi-hits">--%</strong>
-        <span class="kpi-sub">Zero-token RAM lookups</span>
-      </div>
-      <div class="kpi-card">
-        <span class="kpi-label">False-Hit Rate (of Hits)</span>
-        <strong class="kpi-value" id="kpi-false">--%</strong>
-        <span class="kpi-sub" id="kpi-false-overall">--% of all queries</span>
-      </div>
-      <div class="kpi-card">
-        <span class="kpi-label">P50 Request Latency</span>
-        <strong class="kpi-value" id="kpi-p50">-- ms</strong>
-        <span class="kpi-sub" id="kpi-p90">P90: -- ms</span>
+    <section class="toolbar" aria-label="Simulation Presets">
+      <span class="toolbar-label">Operating Presets:</span>
+      <div class="preset-group">
+        <button class="preset-btn" data-tau="0.78" data-cutoff="0.40" data-esc="0.08">Aggressive (τ = 0.78)</button>
+        <button class="preset-btn active" data-tau="0.90" data-cutoff="0.45" data-esc="0.08">Balanced (τ = 0.90)</button>
+        <button class="preset-btn" data-tau="0.96" data-cutoff="0.45" data-esc="0.05">Strict (τ = 0.96)</button>
       </div>
     </section>
 
-    <section class="controls-card">
-      <div class="control-group">
-        <div class="control-head">
+    <section class="metrics-grid" aria-label="Key Simulation Metrics">
+      <div class="metric-box">
+        <div class="metric-label">Cost Savings vs. Baseline</div>
+        <div class="metric-value" id="kpi-savings">--%</div>
+        <div class="metric-note" id="kpi-cost">$-- vs $--</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-label">Semantic Cache Hit Rate</div>
+        <div class="metric-value" id="kpi-hits">--%</div>
+        <div class="metric-note">Zero-token cache lookups</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-label">False-Hit Rate (Among Hits)</div>
+        <div class="metric-value" id="kpi-false">--%</div>
+        <div class="metric-note" id="kpi-false-overall">--% of all queries</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-label">Median Request Latency (P50)</div>
+        <div class="metric-value" id="kpi-p50">-- ms</div>
+        <div class="metric-note" id="kpi-p90">P90: -- ms</div>
+      </div>
+    </section>
+
+    <section class="card controls-panel" aria-label="Model Parameters">
+      <div class="control-item">
+        <div class="control-top">
           <label for="tau-slider">Cosine Similarity Threshold (τ)</label>
-          <span class="mono" id="tau-val">0.90</span>
+          <code id="tau-val">0.90</code>
         </div>
         <input id="tau-slider" type="range" min="0.70" max="0.98" step="0.01" value="0.90" />
       </div>
-      <div class="control-group">
-        <div class="control-head">
-          <label for="cutoff-slider">Complexity Router Frontier Cutoff</label>
-          <span class="mono" id="cutoff-val">0.45</span>
+      <div class="control-item">
+        <div class="control-top">
+          <label for="cutoff-slider">Complexity Router Cutoff</label>
+          <code id="cutoff-val">0.45</code>
         </div>
         <input id="cutoff-slider" type="range" min="0.20" max="0.75" step="0.01" value="0.45" />
       </div>
-      <div class="control-group">
-        <div class="control-head">
-          <label for="esc-slider">Micro-to-Frontier Escalation Rate</label>
-          <span class="mono" id="esc-val">8%</span>
+      <div class="control-item">
+        <div class="control-top">
+          <label for="esc-slider">Micro-to-Frontier Escalation</label>
+          <code id="esc-val">8%</code>
         </div>
         <input id="esc-slider" type="range" min="0" max="0.25" step="0.01" value="0.08" />
       </div>
     </section>
 
-    <section class="grid-2">
-      <div class="panel">
-        <div class="panel-head">
-          <h2>Pareto Frontier: Savings vs. False-Hit Risk</h2>
-          <span class="hint">Active policy dot updates live</span>
+    <section class="charts-grid">
+      <div class="card">
+        <div class="card-header">
+          <h2>Pareto Frontier: Cost Savings vs. False-Hit Rate</h2>
+          <span class="meta">Sweeping τ ∈ [0.72, 0.98]</span>
         </div>
         <canvas id="pareto-canvas" width="600" height="320"></canvas>
       </div>
 
-      <div class="panel">
-        <div class="panel-head">
-          <h2>Tail Latency &amp; Complexity Routing Mix</h2>
-          <span class="hint">P50 / P90 / P99 + Tier split</span>
+      <div class="card">
+        <div class="card-header">
+          <h2>Routing Breakdown &amp; Latency Percentiles</h2>
+          <span class="meta">Complexity tiers + P50 / P90 / P99</span>
+        </div>
+        <div class="legend-inline">
+          <span><i class="dot cache"></i>Cache Hit</span>
+          <span><i class="dot micro"></i>Micro Model</span>
+          <span><i class="dot esc"></i>Escalated</span>
+          <span><i class="dot frontier"></i>Frontier</span>
         </div>
         <div class="mix-block" id="routing-mix"></div>
         <canvas id="latency-canvas" width="600" height="190"></canvas>
       </div>
     </section>
 
-    <section class="panel sandbox">
-      <div class="panel-head">
-        <h2>Live Prompt Router &amp; Cache Inspector</h2>
-        <span class="hint">Test Shannon entropy &amp; top-3 cosine matches against the 1,800-anchor cache</span>
+    <section class="card sandbox">
+      <div class="card-header">
+        <h2>Interactive Prompt Complexity &amp; Cache Lookup</h2>
+        <span class="meta">Tests live Shannon entropy + top-3 cosine similarity matches against 1,800 anchor prompts</span>
       </div>
-      <div class="sample-chips" id="sample-chips"></div>
-      <div class="prompt-row">
-        <input id="prompt-input" type="text" placeholder="Enter any prompt to inspect its Shannon entropy, complexity tier, and cache matches..." />
-        <button id="test-btn">Evaluate Prompt</button>
+      <div class="sample-row" id="sample-chips"></div>
+      <div class="prompt-form">
+        <input id="prompt-input" type="text" placeholder="Type a prompt to test its entropy, complexity bucket, and cache match..." />
+        <button id="test-btn" type="button">Run Lookup</button>
       </div>
       <div id="prompt-result" class="prompt-result hidden"></div>
     </section>
-  </div>
+
+    <footer class="footer">
+      Implemented in Python, NumPy, Pandas, and Matplotlib by Rehan · Dual-mode FastAPI / Browser Evaluation
+    </footer>
+  </main>
   <script src="./app.js"></script>
 </body>
 </html>
