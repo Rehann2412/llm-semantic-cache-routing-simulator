@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM Semantic Cache &amp; Routing Cost Simulator</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div>
+        <span class="badge">Pure NumPy · Pandas · FastAPI</span>
+        <h1>LLM Semantic Cache &amp; Model Routing Cost Simulator</h1>
+        <p class="subtitle">Real-time simulation across 5,000 natural-language queries (3,200-dim TF-IDF vectors &amp; Shannon entropy routing)</p>
+      </div>
+      <div class="presets">
+        <button class="preset-btn" data-tau="0.78" data-cutoff="0.40" data-esc="0.08">Aggressive FinOps (τ=0.78)</button>
+        <button class="preset-btn active" data-tau="0.90" data-cutoff="0.45" data-esc="0.08">Balanced Sweet Spot (τ=0.90)</button>
+        <button class="preset-btn" data-tau="0.96" data-cutoff="0.45" data-esc="0.05">Ultra-Safe (τ=0.96)</button>
+      </div>
+    </header>
+
+    <section class="kpis">
+      <div class="kpi-card accent">
+        <span class="kpi-label">Cost Savings vs. Baseline</span>
+        <strong class="kpi-value" id="kpi-savings">--%</strong>
+        <span class="kpi-sub" id="kpi-cost">$-- vs $--</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Semantic Cache Hit Rate</span>
+        <strong class="kpi-value" id="kpi-hits">--%</strong>
+        <span class="kpi-sub">Zero-token RAM lookups</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">False-Hit Rate (of Hits)</span>
+        <strong class="kpi-value" id="kpi-false">--%</strong>
+        <span class="kpi-sub" id="kpi-false-overall">--% of all queries</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">P50 Request Latency</span>
+        <strong class="kpi-value" id="kpi-p50">-- ms</strong>
+        <span class="kpi-sub" id="kpi-p90">P90: -- ms</span>
+      </div>
+    </section>
+
+    <section class="controls-card">
+      <div class="control-group">
+        <div class="control-head">
+          <label for="tau-slider">Cosine Similarity Threshold (τ)</label>
+          <span class="mono" id="tau-val">0.90</span>
+        </div>
+        <input id="tau-slider" type="range" min="0.70" max="0.98" step="0.01" value="0.90" />
+      </div>
+      <div class="control-group">
+        <div class="control-head">
+          <label for="cutoff-slider">Complexity Router Frontier Cutoff</label>
+          <span class="mono" id="cutoff-val">0.45</span>
+        </div>
+        <input id="cutoff-slider" type="range" min="0.20" max="0.75" step="0.01" value="0.45" />
+      </div>
+      <div class="control-group">
+        <div class="control-head">
+          <label for="esc-slider">Micro-to-Frontier Escalation Rate</label>
+          <span class="mono" id="esc-val">8%</span>
+        </div>
+        <input id="esc-slider" type="range" min="0" max="0.25" step="0.01" value="0.08" />
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Pareto Frontier: Savings vs. False-Hit Risk</h2>
+          <span class="hint">Active policy dot updates live</span>
+        </div>
+        <canvas id="pareto-canvas" width="600" height="320"></canvas>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Tail Latency &amp; Complexity Routing Mix</h2>
+          <span class="hint">P50 / P90 / P99 + Tier split</span>
+        </div>
+        <div class="mix-block" id="routing-mix"></div>
+        <canvas id="latency-canvas" width="600" height="190"></canvas>
+      </div>
+    </section>
+
+    <section class="panel sandbox">
+      <div class="panel-head">
+        <h2>Live Prompt Router &amp; Cache Inspector</h2>
+        <span class="hint">Test Shannon entropy &amp; top-3 cosine matches against the 1,800-anchor cache</span>
+      </div>
+      <div class="sample-chips" id="sample-chips"></div>
+      <div class="prompt-row">
+        <input id="prompt-input" type="text" placeholder="Enter any prompt to inspect its Shannon entropy, complexity tier, and cache matches..." />
+        <button id="test-btn">Evaluate Prompt</button>
+      </div>
+      <div id="prompt-result" class="prompt-result hidden"></div>
+    </section>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "total_queries": 5000,
+  "embedding_dim": 3200,
+  "baseline_cost_usd": 3.3921,
+  "baseline_p50_ms": 1071.87,
+  "baseline_p90_ms": 1690.66,
+  "optimal_threshold": 0.9,
+  "optimal_cost_usd": 1.1546,
+  "optimal_cost_savings_pct": 65.96,
+  "optimal_cache_hit_rate_pct": 37.54,
+  "optimal_false_hit_over_hits_pct": 1.28,
+  "optimal_p50_ms": 282.52,
+  "optimal_p90_ms": 1260.75,
+  "complexity_counts": {
+    "high": 2440,
+    "medium": 1919,
+    "low": 641
+  }
+}
